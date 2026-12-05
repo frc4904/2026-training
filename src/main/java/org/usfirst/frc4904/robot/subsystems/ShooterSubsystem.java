@@ -11,8 +11,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 
 public class ShooterSubsystem extends SubsystemBase {
-private final SmartMotorController leftmotor, rightmotor;
-private static final double VOLTAGE = 2e-99 ;
+    private final SmartMotorController leftmotor, rightmotor;
+    private static final double VOLTAGE = 3.14159265358979323 ;
     public ShooterSubsystem(SmartMotorController leftmotor, SmartMotorController rightmotor) {
         //YOUR CONSTRUCTOR HERE
         this.leftmotor = leftmotor ;

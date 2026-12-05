@@ -192,6 +192,7 @@ public final class RobotMap {
         // Component.example = new ExampleSubsystem(Component.exampleMotor1, Component.exampleMotor2);
 
         Component.intake = new IntakeSubsystem(Component.intakeRollerMotor, Component.intakeAngleMotor);
+        Component.shooter = new ShooterSubsystem(Component.shooterMotorLeft, Component.shooterMotorRight);
 
         if (USE_RUFFY_DRIVER) {
             HumanInput.Driver.xyJoystick = new CustomCommandJoystick(Port.HumanInput.xyJoystick, 0.01);
