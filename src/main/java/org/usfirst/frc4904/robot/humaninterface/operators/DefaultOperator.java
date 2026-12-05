@@ -24,9 +24,10 @@ public class DefaultOperator extends Operator {
     @Override
     public void bindCommands() {
         var joystick = RobotMap.HumanInput.Operator.joystick;
-
+        
         // joystick.button9.whileTrue(Component.example.c_up());
-
+        joystick.button7.whileTrue(Component.climber.c_up());
+        joystick.button8.whileTrue(Component.climber.c_down());
         joystick.button10.whileTrue(Component.intake.intake_in());
         joystick.button9.whileTrue(Component.intake.intake_out());
         joystick.button5.whileTrue(Component.intake.intake_up());

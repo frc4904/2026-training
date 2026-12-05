@@ -188,6 +188,9 @@ public final class RobotMap {
         // Component.exampleMotor1 = new CustomTalonFX(62, true);
         // Component.exampleMotor2 = new CustomTalonFX(63, false);
 
+        Component.climber = new ClimberSubsystem(Component.climbMotor);
+        
+
 
         // Component.example = new ExampleSubsystem(Component.exampleMotor1, Component.exampleMotor2);
 
