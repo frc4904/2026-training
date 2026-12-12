@@ -1,22 +1,31 @@
 package org.usfirst.frc4904.robot.subsystems;
 
 import org.usfirst.frc4904.standard.custom.motorcontrollers.SmartMotorController;
+import org.usfirst.frc4904.standard.custom.sensors.CustomDutyCycleEncoder;
+import org.usfirst.frc4904.standard.util.Util;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
+import edu.wpi.first.math.controller.PIDController;
+
 public class IntakeSubsystem extends SubsystemBase {
 
     private static final double rollerVoltage = 6;
-    private static final double angleVoltage = 2;
-
+    private boolean moveUp = false;
+    private boolean movingFinished = false;
+    private final CustomDutyCycleEncoder encoder;
     private final SmartMotorController rollerMotor, angleMotor;
 
-    public IntakeSubsystem(SmartMotorController rollerMotor, SmartMotorController angleMotor) {
+    private final PIDController anglePID = new PIDController(0,0,0);
+
+
+    public IntakeSubsystem(SmartMotorController rollerMotor, SmartMotorController angleMotor, CustomDutyCycleEncoder encoder) {
         //YOUR CONSTRUCTOR HERE
         this.rollerMotor = rollerMotor;
         this.angleMotor = angleMotor;
-    
+        this.encoder = encoder;
+        
     }
 
     private void setRollerVoltage(double rollerVoltage) {
@@ -24,6 +33,26 @@ public class IntakeSubsystem extends SubsystemBase {
     }
     private void setAngleVoltage(double angleVoltage) {
         angleMotor.setVoltage(angleVoltage);
+    }
+
+
+    public void periodic() {
+        double goal;
+        if (movingFinished == false) {
+            if (moveUp == true) {
+                goal = 0;
+            }
+            else {
+                goal = 0.25;
+            }
+            double current = encoder.get();
+            double angleVoltage = anglePID.calculate(current, goal);
+            double maxVoltage = 4;
+            setAngleVoltage(Util.clamp(angleVoltage, -maxVoltage, maxVoltage));
+            if (Math.abs(goal - current) < 0.005) {
+                movingFinished = true;
+            }
+        }
     }
 
 
@@ -44,10 +73,16 @@ public class IntakeSubsystem extends SubsystemBase {
 
 
     public Command intake_up() {
-        return startEnd(() -> setAngleVoltage(angleVoltage), this::angleStop);
+        return runOnce(() -> {
+            moveUp = true;
+            movingFinished = false;
+        });
     }
     public Command intake_down() {
-        return startEnd(() -> setAngleVoltage(-angleVoltage), this::angleStop);
+        return runOnce(() -> {
+            moveUp = false;
+            movingFinished = false;
+        });
     }
 
     //TODO:
